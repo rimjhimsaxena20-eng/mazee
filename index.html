@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Pathfinding Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-left">
+        <span class="logo-bracket">[</span>
+        <h1>HEXROUTE</h1>
+        <span class="logo-bracket">]</span>
+      </div>
+      <div class="header-tag">Advanced Grid Algorithms · v3.0</div>
+    </header>
+
+    <div id="control-panel">
+      <div class="ctrl-group">
+        <label class="ctrl-label">ALGORITHM</label>
+        <div class="select-wrap">
+          <select id="algo-select">
+            <option value="astar">A* Search</option>
+            <option value="jps">Jump Point Search</option>
+            <option value="theta">Theta* (Any-Angle)</option>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label class="ctrl-label">HEURISTIC</label>
+        <div class="select-wrap">
+          <select id="heuristic-select">
+            <option value="manhattan">Manhattan</option>
+            <option value="euclidean">Euclidean</option>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label class="ctrl-label">MODE</label>
+        <div class="mode-buttons">
+          <button class="mode-btn active" data-mode="wall" title="Draw Walls">⬛ WALL</button>
+          <button class="mode-btn" data-mode="start" title="Set Start">🟢 START</button>
+          <button class="mode-btn" data-mode="end" title="Set End">🔴 END</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label class="ctrl-label">SPEED — <span id="speed-label">MEDIUM</span></label>
+        <input type="range" id="speed-slider" min="1" max="5" value="3" />
+      </div>
+
+      <div class="ctrl-group actions">
+        <button id="btn-run" class="action-btn primary">▶ RUN</button>
+        <button id="btn-reset-path" class="action-btn secondary">↺ RESET PATH</button>
+        <button id="btn-clear" class="action-btn danger">✕ CLEAR</button>
+      </div>
+    </div>
+
+    <div id="metrics-bar">
+      <div class="metric">
+        <span class="metric-label">ALGORITHM</span>
+        <span class="metric-value" id="m-algo">—</span>
+      </div>
+      <div class="metric-sep">|</div>
+      <div class="metric">
+        <span class="metric-label">TIME</span>
+        <span class="metric-value" id="m-time">—</span>
+      </div>
+      <div class="metric-sep">|</div>
+      <div class="metric">
+        <span class="metric-label">NODES EXPLORED</span>
+        <span class="metric-value" id="m-nodes">—</span>
+      </div>
+      <div class="metric-sep">|</div>
+      <div class="metric">
+        <span class="metric-label">PATH LENGTH</span>
+        <span class="metric-value" id="m-path">—</span>
+      </div>
+      <div class="metric-sep">|</div>
+      <div class="metric">
+        <span class="metric-label">STATUS</span>
+        <span class="metric-value" id="m-status">READY</span>
+      </div>
+    </div>
+
+    <div id="grid-container">
+      <div id="grid"></div>
+    </div>
+
+    <div id="legend">
+      <div class="legend-item"><span class="legend-swatch start"></span>Start</div>
+      <div class="legend-item"><span class="legend-swatch end"></span>End</div>
+      <div class="legend-item"><span class="legend-swatch wall"></span>Wall</div>
+      <div class="legend-item"><span class="legend-swatch visited"></span>Visited</div>
+      <div class="legend-item"><span class="legend-swatch path"></span>Path</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
